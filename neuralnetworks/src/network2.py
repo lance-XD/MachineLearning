@@ -331,3 +331,65 @@ def sigmoid(z):
 def sigmoid_prime(z):
     """Derivative of the sigmoid function."""
     return sigmoid(z) * (1 - sigmoid(z))
+
+
+if __name__ == "__main__":
+    # # 1. 测试初始化效果
+    # sizes = [10, 200, 100]
+    # bias = [np.random.randn(y, 1) for y in sizes[1:]]
+    # weights = [np.random.randn(y, x)/ np.sqrt(x)
+    #            for x, y in zip(sizes[:-1], sizes[1:])]
+    #
+    # print("bias:", bias)
+    # print("weights:", weights)
+    #
+    # for bia in bias:
+    #     print(f"偏置均值: {np.mean(bia):.4f}, 标准差: {np.std(bia):.4f} (理论标准差: 1.0)")
+    #
+    # for idx, w in enumerate(weights):
+    #     print(f"权重均值: {np.mean(w):.4f}, 标准差: {np.std(w):.4f} (理论标准差: {1.0 / sizes[idx] ** 0.5})")
+
+    # # 2.测试nan_to_num
+    # print(f"{0 * np.inf}的替换结果为：{np.nan_to_num(0 * np.inf)}")
+    # print(f"{np.inf}的替换结果为：{np.nan_to_num(np.inf)}")
+    #
+    # print(f"函数np.log的底数验证式: loge={np.log(np.e)}")
+
+    # # 3. 测试argmax
+    # np_arr = [np.random.randn(1, x) for x in [10, 20, 20]]
+    # print(f"arr: {np_arr}")
+    # for arr in np_arr:
+    #     print(f"max index: {np.argmax(arr)}")
+
+    # # 4.测试类名属性
+    # class CrossEntropyCost:
+    #     @staticmethod
+    #     def info():
+    #         return "我是交叉熵代价类"
+    #
+    #
+    # class QuadraticCost:
+    #     @staticmethod
+    #     def info():
+    #         return "我是二次代价类"
+    #
+    #
+    # # 模拟从 JSON 读出来的字符串
+    # data = {"cost": "CrossEntropyCost"}
+    #
+    # # 1. 查看当前模块名和对象
+    # print("当前 __name__:", __name__)
+    # current_module = sys.modules[__name__]
+    # print("sys.modules[__name__] 是模块对象:", current_module)
+    #
+    # # 2. 动态获取类
+    # cost_cls = getattr(current_module, data["cost"])
+    # print("getattr 得到的对象:", cost_cls)  # <class '__main__.CrossEntropyCost'>
+    # print("调用类方法验证:", cost_cls.info())
+    #
+    # # 3. 换成 QuadraticCost 也能自动获取
+    # data2 = {"cost": "QuadraticCost"}
+    # cost_cls2 = getattr(sys.modules[__name__], data2["cost"])
+    # print("换一个字符串得到:", cost_cls2)
+    # print("调用类方法验证:", cost_cls2.info())
+    pass
